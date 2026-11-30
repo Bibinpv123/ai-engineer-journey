@@ -1,0 +1,14 @@
+<Decisions>
+• The mobile app launch is now scheduled for 17 December.
+</Decisions>
+
+<Actions>
+• Karan: Fix login crash by 4 December
+• Divya: Retest after Karan's fix by 9 December
+• Priya: Inform marketing team about new launch date by today
+</Actions>
+
+<Open questions>
+• Whether to drop support for Android 10
+• Details of referral scheme (not discussed in this meeting)
+</Open questions>

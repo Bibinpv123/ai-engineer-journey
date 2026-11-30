@@ -1,0 +1,7 @@
+Here is a summary of the meeting notes:
+
+* The mobile app launch is now scheduled for 17 December, rather than 10 December, due to ongoing login crash issues on older Android phones.
+* Karan expects to fix the crash by 4 December and Divya will retest by 9 December.
+* The budget for launch ads remains at Rs 2 lakh.
+* A referral scheme was suggested, but not discussed due to time constraints.
+* The team will decide whether to drop support for Android 10 at the next meeting.

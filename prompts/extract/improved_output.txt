@@ -1,0 +1,16 @@
+Here is the extracted JSON data:
+
+```
+{
+  "invoice_number": "INV-2047",
+  "amount": 48500,
+  "currency": "Rs",
+  "due_date": "2026-11-13",
+  "pay_by": "2026-12-04",
+  "contact_email": null,
+  "sender": "Arjun Nair",
+  "company": "Brightleaf Supplies"
+}
+```
+
+Note: I've assumed the currency is "Rs" as it's mentioned in the email, but in a real-world scenario, you might want to extract the currency from the email or use a default value.

@@ -1,0 +1,14 @@
+Subject: Payment reminder
+
+Hi Meera,
+
+Invoice INV-2047 for Rs 48,500 was due on 13 November 2026 and is still
+unpaid. The earlier one, INV-1998 for Rs 12,000, was settled on 2 November,
+so please ignore that reminder.
+
+Could you pay by Friday, 4 December 2026? Questions can go to
+accounts@brightleaf.example.
+
+Thanks,
+Arjun Nair
+Brightleaf Supplies

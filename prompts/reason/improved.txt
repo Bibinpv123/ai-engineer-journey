@@ -1,0 +1,10 @@
+Solve the problem inside <problem> tags. Think step by step:
+1. List every rule: who does each task, when they are free, and what must come first.
+2. Make a separate timeline for each person, with start and end times.
+   Leave gaps where they are not free.
+3. Check the timelines against every rule and fix any mistakes.
+
+End with exactly one line:
+Answer: yes or no, last task finishes at HH:MM
+
+<problem>{input}</problem>

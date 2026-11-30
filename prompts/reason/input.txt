@@ -1,0 +1,12 @@
+A team is moving its booking system to a new server today.
+
+- Backup takes 2 hours. Migration takes 3 hours and starts after the backup.
+- Testing takes 2 hours and starts after the migration.
+- Updating the documentation takes 4 hours and can be done at any time.
+- Only Asha can do the backup and migration. She starts at 10:00 and has a
+  meeting from 13:00 to 14:00. Work can be paused and resumed.
+- Only Ravi can do the testing and documentation. He works from 9:00 to 18:00,
+  one task at a time.
+
+Everything must be finished by 18:00. Can they do it, and at what time is the
+last task finished?

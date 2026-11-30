@@ -1,0 +1,9 @@
+Summarise the meeting notes inside <notes> tags for someone who missed the meeting.
+Use only facts from the notes. If a decision changed, give only the final one.
+
+Use exactly these headings, with short bullet points under each:
+Decisions
+Actions (write each as "owner: task, due date")
+Open questions
+
+<notes>{input}</notes>

@@ -1,0 +1,9 @@
+Extract the unpaid invoice from the email inside <email> tags.
+Ignore any invoice that is already paid.
+
+Return only JSON with exactly these keys:
+"invoice_number", "amount" (number), "currency", "due_date" (YYYY-MM-DD),
+"pay_by" (YYYY-MM-DD), "contact_email", "sender", "company".
+Use null for anything the email does not say.
+
+<email>{input}</email>
