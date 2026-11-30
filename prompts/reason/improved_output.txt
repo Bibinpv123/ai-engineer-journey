@@ -1,0 +1,59 @@
+To solve this problem, we'll break it down step by step.
+
+**Step 1: List every rule**
+
+1. Asha does the backup and migration tasks. She is free from 10:00 to 13:00 and from 14:00 onwards.
+2. Ravi does the testing and documentation tasks. He is free from 9:00 to 18:00.
+3. The migration task must come before the testing task.
+4. The testing task must come before the documentation task.
+
+**Step 2: Make a separate timeline for each person**
+
+Asha's timeline:
+
+* 10:00 - 13:00: Available
+* 13:00 - 14:00: Unavailable (meeting)
+* 14:00 - 17:00: Available
+* 17:00 - 18:00: Available
+
+Ravi's timeline:
+
+* 9:00 - 12:00: Available
+* 12:00 - 13:00: Available
+* 13:00 - 14:00: Unavailable (Asha's meeting)
+* 14:00 - 15:00: Available
+* 15:00 - 16:00: Available
+* 16:00 - 18:00: Available
+
+**Step 3: Check the timelines against every rule and fix any mistakes**
+
+1. Asha does the backup task. She is available from 10:00 to 12:00.
+2. Asha does the migration task. She is available from 12:00 to 14:00.
+3. Ravi does the testing task. He is available from 14:00 to 16:00.
+4. Ravi does the documentation task. He is available from 16:00 to 18:00.
+
+**Timeline after fixing mistakes**
+
+Asha's timeline:
+
+* 10:00 - 12:00: Available
+* 12:00 - 14:00: Available
+* 14:00 - 17:00: Available
+* 17:00 - 18:00: Available
+
+Ravi's timeline:
+
+* 9:00 - 12:00: Available
+* 12:00 - 13:00: Available
+* 13:00 - 14:00: Unavailable (Asha's meeting)
+* 14:00 - 15:00: Available
+* 15:00 - 16:00: Available
+* 16:00 - 18:00: Available
+
+**Step 4: Check if everything is finished by 18:00**
+
+Yes, everything is finished by 18:00.
+
+**Step 5: Find the last task finish time**
+
+The last task finish time is 18:00.

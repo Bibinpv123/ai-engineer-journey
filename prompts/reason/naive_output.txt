@@ -1,0 +1,19 @@
+Let's break down the tasks and their dependencies:
+
+1. Backup: Takes 2 hours, starts at 10:00 (Ashra), ends at 12:00.
+2. Migration: Takes 3 hours, starts at 12:00 (after backup is done), ends at 15:00.
+3. Testing: Takes 2 hours, starts at 15:00 (after migration is done), ends at 17:00.
+4. Updating the documentation: Takes 4 hours, can be done at any time.
+
+Since Ravi can only work from 9:00 to 18:00, and he can only do one task at a time, he will work on the testing task, which starts at 15:00.
+
+Here's the timeline:
+
+* 10:00 - 12:00: Asha does the backup.
+* 12:00 - 15:00: Asha does the migration.
+* 15:00 - 17:00: Asha does the testing.
+* 15:00 - 18:00: Ravi does the testing, but he is not the only one working on it. Asha also does it from 15:00 - 17:00, so the task can be considered as done at 17:00.
+
+The last task, updating the documentation, can be done at any time after 17:00. Since Ravi is the only one who can do it, he will do it from 18:00 - 18:00 - 22:00 (because he can work until 22:00).
+
+Yes, they can do it. The last task is finished at 22:00.

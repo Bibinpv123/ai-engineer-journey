@@ -1,0 +1,12 @@
+Meeting notes, 30 November
+
+Priya opened by saying the mobile app launch was planned for 10 December.
+Login crashes are still affecting about 4% of users on older Android phones,
+and Karan expects the fix to take three days. The team first agreed to launch
+anyway and patch later. Support then pointed out that the last launch with a
+known bug brought in 600 tickets in one week, so the team changed its mind and
+moved the launch to 17 December. Karan will fix the crash by 4 December and
+Divya will retest by 9 December. Priya will tell the marketing team about the
+new date today. The budget for launch ads stays at Rs 2 lakh. Someone
+suggested a referral scheme, but there was no time to discuss it. Whether to
+drop support for Android 10 was left open until the next meeting.

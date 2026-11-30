@@ -1,0 +1,10 @@
+Here are the details from the email:
+
+* Invoice number: INV-2047 and INV-1998
+* Due date: 13 November 2026
+* Outstanding amount: Rs 48,500
+* Previous settlement date: 2 November 2026 (INV-1998)
+* Payment deadline: Friday, 4 December 2026
+* Contact for questions: accounts@brightleaf.example
+* From: Arjun Nair
+* To: Meera
