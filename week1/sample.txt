@@ -1,0 +1,6 @@
+cat > week01/sample.txt << 'EOF'
+Python is easy to learn. Python is powerful.
+AI engineers use Python every day.
+Learning Python makes learning AI easier.
+The best way to learn is to build.
+EOF
