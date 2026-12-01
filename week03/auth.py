@@ -31,7 +31,8 @@ bearer = HTTPBearer()
 def require_scope(scope: str):
     def check(creds: HTTPAuthorizationCredentials = Depends(bearer)) -> dict:
         try:
-            claims = jwt.decode(creds.credentials, SECRET, algorithms=["HS256"])
+            claims = jwt.decode(creds.credentials, SECRET, algorithms=["HS256"],
+                                options={"require": ["exp", "scope"]})
         except jwt.ExpiredSignatureError:
             raise HTTPException(401, "token expired")
         except jwt.InvalidTokenError:

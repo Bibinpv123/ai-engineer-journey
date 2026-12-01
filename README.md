@@ -27,3 +27,23 @@ The tests cover the `chat` package, not the digest.
 ### What I learned
 - async + gather fetches feeds in parallel
 - Pydantic rejects bad data before it reaches my code
+
+## Week 3 — Support Tickets API
+FastAPI + Postgres + OAuth2 client credentials, running in Docker.
+
+### Run
+    docker compose up --build
+    open http://localhost:8000/docs
+
+### Endpoints
+| method | path                         | scope          |
+|--------|------------------------------|----------------|
+| POST   | /token                       | (client creds) |
+| GET    | /tickets, /tickets/{id}      | tickets:read   |
+| POST   | /tickets                     | tickets:write  |
+| PATCH  | /tickets/{id}                | tickets:write  |
+| GET    | /customers, /customers/{id}/tickets | tickets:read |
+| POST   | /webhooks/crm                | HMAC signature |
+
+### Test
+    docker build --target test -t tickets-test . && docker run --rm tickets-test

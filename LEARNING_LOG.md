@@ -68,3 +68,12 @@ T=2.0: {'cat': 0.41, 'dog': 0.25, 'car': 0.19, 'sky': 0.16}
 
 - Learned: in Express I read and validate the request myself. In FastAPI I declare types on the function, and it converts, validates and documents the request from them.
 - Question: (one open question)
+
+## Week 3 — Support Tickets API
+
+- Learned (auth): 401 means the API doesn't know who you are, and 403 means it knows you but your token lacks the scope. The reporting client can read tickets but not create them.
+- Learned (webhooks): an HMAC signature proves who sent the body and that nobody changed it. Reply straight away, do the slow work in the background, and use the request ID to connect the two in the logs.
+- Learned (Docker): a container runs the code from its last build, so saving a file changes nothing until I rebuild. With `-d` it keeps running after I close the terminal.
+- Learned (Compose): inside a container, `localhost` is the container itself, so the API reaches Postgres at `db`. "Running" is not "ready", so the API waits for the database's health check.
+- Learned (validation): a SQLModel class with `table=True` doesn't validate input and lets the caller choose the `id`. A separate Create model gives a 422 for bad input instead of a 500.
+- Question: (one open question)
