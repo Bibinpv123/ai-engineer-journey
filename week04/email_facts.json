@@ -1,0 +1,128 @@
+[
+  {
+    "company": "Acme Corp",
+    "people": [
+      "Ravi",
+      "Priya"
+    ],
+    "dates": [
+      "Thursday",
+      "12 March"
+    ],
+    "amounts": [],
+    "intent": "meeting"
+  },
+  {
+    "company": "Globex",
+    "people": [],
+    "dates": [
+      "30 April"
+    ],
+    "amounts": [
+      "Rs 48,500"
+    ],
+    "intent": "payment"
+  },
+  {
+    "company": "Initech",
+    "people": [
+      "Sam"
+    ],
+    "dates": [
+      "today"
+    ],
+    "amounts": [],
+    "intent": "complaint"
+  },
+  {
+    "company": "Northwind",
+    "people": [
+      "Anjali",
+      "Meera (HR)"
+    ],
+    "dates": [
+      "1 June",
+      "15 May"
+    ],
+    "amounts": [
+      "12,00,000 per year"
+    ],
+    "intent": "offer"
+  },
+  {
+    "company": "Umbra Foods",
+    "people": [
+      "Arjun",
+      "Fatima"
+    ],
+    "dates": [
+      "22 July"
+    ],
+    "amounts": [],
+    "intent": "complaint"
+  },
+  {
+    "company": "Bluepeak Travel",
+    "people": [
+      "Daniel"
+    ],
+    "dates": [
+      "3 August"
+    ],
+    "amounts": [
+      "$240"
+    ],
+    "intent": "payment"
+  },
+  {
+    "company": "Lumen Labs",
+    "people": [
+      "Kavya",
+      "Thomas"
+    ],
+    "dates": [
+      "9 September"
+    ],
+    "amounts": [],
+    "intent": "offer"
+  },
+  {
+    "company": "Harbor Design",
+    "people": [
+      "Elena"
+    ],
+    "dates": [
+      "5 October"
+    ],
+    "amounts": [
+      "EUR 1,950"
+    ],
+    "intent": "payment"
+  },
+  {
+    "company": "Sunridge",
+    "people": [
+      "name': 'Lina', 'role': 'unknown', 'action': 'wants to catch up over coffee with Joseph next week'"
+    ],
+    "dates": [
+      "next week"
+    ],
+    "amounts": [],
+    "intent": "meeting"
+  },
+  {
+    "company": "Orchid Bank",
+    "people": [
+      "Vikram",
+      "Sara",
+      "Rahul"
+    ],
+    "dates": [
+      "18 November"
+    ],
+    "amounts": [
+      "Rs 3,75,000"
+    ],
+    "intent": "meeting"
+  }
+]
