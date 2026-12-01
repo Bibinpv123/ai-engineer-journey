@@ -12,10 +12,11 @@ from typing import Annotated
 from fastapi import BackgroundTasks, Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from sqlalchemy.exc import IntegrityError
 from sqlmodel import Session, select
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from week03.db import get_session, init_db
-from week03.models import Ticket, TicketCreate, TicketUpdate
+from week03.models import Customer, CustomerCreate, Product, ProductCreate, Ticket, TicketCreate, TicketUpdate
 from week03.auth import issue_token, require_scope
 
 
@@ -73,6 +74,12 @@ async def validation_error(request: Request, exc: RequestValidationError):
                         content={"error": 422, "message": "Invalid request", "fields": fields})
 
 
+@app.exception_handler(IntegrityError)
+async def integrity_error(request: Request, exc: IntegrityError):
+    return JSONResponse(status_code=409,
+                        content={"error": 409, "message": "Conflicts with existing data"})
+
+
 @app.get("/health")
 def health():
     return {"status": "ok"}
@@ -115,6 +122,37 @@ def update_ticket(ticket_id: int, body: TicketUpdate, session: SessionDep):
     session.commit()
     session.refresh(ticket)
     return ticket
+
+
+@app.post("/customers", status_code=201, response_model=Customer, dependencies=WRITE)
+def create_customer(body: CustomerCreate, session: SessionDep):
+    customer = Customer.model_validate(body)
+    session.add(customer); session.commit(); session.refresh(customer)
+    return customer
+
+
+@app.get("/customers", response_model=list[Customer], dependencies=READ)
+def list_customers(session: SessionDep):
+    return session.exec(select(Customer)).all()
+
+
+@app.get("/customers/{customer_id}/tickets", response_model=list[Ticket], dependencies=READ)
+def customer_tickets(customer_id: int, session: SessionDep):
+    if not session.get(Customer, customer_id):
+        raise HTTPException(404, "Customer not found")
+    return session.exec(select(Ticket).where(Ticket.customer_id == customer_id)).all()
+
+
+@app.post("/products", status_code=201, response_model=Product, dependencies=WRITE)
+def create_product(body: ProductCreate, session: SessionDep):
+    product = Product.model_validate(body)
+    session.add(product); session.commit(); session.refresh(product)
+    return product
+
+
+@app.get("/products", response_model=list[Product], dependencies=READ)
+def list_products(session: SessionDep):
+    return session.exec(select(Product)).all()
 
 
 def process_event(event: dict) -> None:

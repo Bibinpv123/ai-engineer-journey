@@ -34,3 +34,12 @@ class TicketCreate(TicketBase):
 class TicketUpdate(SQLModel):
     status: str | None = None
     priority: str | None = None
+
+
+class CustomerCreate(SQLModel):
+    name: str
+    plan: str = "standard"
+
+
+class ProductCreate(SQLModel):
+    name: str
