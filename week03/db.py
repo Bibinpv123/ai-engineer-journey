@@ -1,0 +1,16 @@
+# week03/db.py
+import os
+from dotenv import load_dotenv
+from sqlmodel import SQLModel, Session, create_engine
+
+load_dotenv()
+engine = create_engine(os.getenv("DATABASE_URL", "sqlite:///./dev.db"))
+
+
+def init_db() -> None:
+    SQLModel.metadata.create_all(engine)
+
+
+def get_session():
+    with Session(engine) as session:
+        yield session

@@ -51,3 +51,20 @@ T=2.0: {'cat': 0.41, 'dog': 0.25, 'car': 0.19, 'sky': 0.16}
 - Measured: 5 prompts, one run each.
 - Learned: a fast, confident answer can still be wrong. The 3B local model was slowest and failed the maths and the Malayalam, and a 60-character preview hid both mistakes.
 - Question: (one open question)
+
+## Week 3 — Express vs FastAPI
+
+| Express (Node)                     | FastAPI (Python)                             |
+|------------------------------------|----------------------------------------------|
+| `app.get("/t/:id", (req, res) => )` | `@app.get("/t/{id}")` `def f(id: int):`     |
+| `req.params.id`                    | function parameter `id: int`                 |
+| `req.query.status`                 | parameter `status: str \| None = None`       |
+| `req.body` + manual validation/zod | parameter `body: TicketIn` (Pydantic)        |
+| `res.status(201).json(obj)`        | `status_code=201`, `return obj`              |
+| `res.status(404).json(...)`        | `raise HTTPException(404, "...")`            |
+| middleware                         | `@app.middleware("http")` / `Depends()`      |
+| nodemon                            | `fastapi dev`                                |
+| swagger-jsdoc                      | built-in `/docs`                             |
+
+- Learned: in Express I read and validate the request myself. In FastAPI I declare types on the function, and it converts, validates and documents the request from them.
+- Question: (one open question)
