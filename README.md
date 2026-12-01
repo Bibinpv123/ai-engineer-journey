@@ -20,9 +20,9 @@ Open `digest.md` in the project folder to read the digest.
 
 ### Run the tests
 ```bash
-uv run pytest
+uv run pytest tests/test_conversation.py
 ```
-The tests cover the `chat` package, not the digest.
+These tests cover the `chat` package, not the digest. The API tests are in Week 3.
 
 ### What I learned
 - async + gather fetches feeds in parallel
@@ -32,17 +32,19 @@ The tests cover the `chat` package, not the digest.
 FastAPI + Postgres + OAuth2 client credentials, running in Docker.
 
 ### Run
-    docker compose up --build
+    docker compose up -d --build --wait
     open http://localhost:8000/docs
 
 ### Endpoints
 | method | path                         | scope          |
 |--------|------------------------------|----------------|
 | POST   | /token                       | (client creds) |
+| GET    | /health                      | none           |
 | GET    | /tickets, /tickets/{id}      | tickets:read   |
 | POST   | /tickets                     | tickets:write  |
 | PATCH  | /tickets/{id}                | tickets:write  |
-| GET    | /customers, /customers/{id}/tickets | tickets:read |
+| GET    | /customers, /customers/{id}/tickets, /products | tickets:read |
+| POST   | /customers, /products        | tickets:write  |
 | POST   | /webhooks/crm                | HMAC signature |
 
 ### Test

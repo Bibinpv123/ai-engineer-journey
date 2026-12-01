@@ -77,3 +77,38 @@ T=2.0: {'cat': 0.41, 'dog': 0.25, 'car': 0.19, 'sky': 0.16}
 - Learned (Compose): inside a container, `localhost` is the container itself, so the API reaches Postgres at `db`. "Running" is not "ready", so the API waits for the database's health check.
 - Learned (validation): a SQLModel class with `table=True` doesn't validate input and lets the caller choose the `id`. A separate Create model gives a 422 for bad input instead of a 500.
 - Question: (one open question)
+
+## Week 4 — Chat memory
+
+| version                  | runs | facts recalled | input tokens (30 turns) |
+|--------------------------|------|----------------|-------------------------|
+| send the whole history   | 2    | 6 / 6          | ~25,200                 |
+| summarise at 600 tokens  | 3    | 0 / 9          | ~13,300                 |
+
+- Measured: llama3.2:3b, 3 facts (name, city, food), then 26 other questions, then asked for the facts.
+- Learned: the model remembers nothing, so the code sends the whole history every turn and each turn costs more. Summarising cut the tokens by about 46%, but the facts were lost in the second summary. Check the cost and the quality before calling a change better.
+- Question: (one open question)
+
+## Week 4 — Streaming and time to first token
+
+| provider | model                 | TTFT (s) | total (s) | chunks |
+|----------|-----------------------|----------|-----------|--------|
+| ollama   | llama3.2:3b           | 0.14     | 17.35     | 410    |
+| gemini   | gemini-3.5-flash-lite | 0.65     | 2.23      | 22     |
+| groq     | openai/gpt-oss-120b   | 0.34     | 1.12      | 402    |
+
+- Measured: one prompt, one run each.
+- Learned: streaming doesn't make the model faster, but the first text appears in under a second instead of after about 15 seconds. The model that starts first may not finish first. TTFT matters most for a chat, total time for a background job. A chunk isn't always one token, so chunk counts can't be compared between providers.
+- Broke/fixed: `gemini-2.5-flash` gave a 404; changed it to `gemini-3.5-flash-lite`.
+- Question: (one open question)
+
+## Week 4 — Structured extraction
+
+| qwen2.5:7b, 10 emails       | valid JSON | intent from the list |
+|-----------------------------|------------|----------------------|
+| `intent: str`               | 10 / 10    | 0 / 10               |
+| `intent: Literal[...]`      | 10 / 10    | 10 / 10              |
+
+- Measured: temperature 0, one run each.
+- Learned: a JSON schema fixes the shape of the answer; without it, qwen invented its own fields. A type is a rule and a description is only a request, so the five intents belong in `Literal`. Validate and retry fixes broken JSON, but valid is not correct: qwen still missed people and picked a wrong intent for some emails.
+- Question: (one open question)
