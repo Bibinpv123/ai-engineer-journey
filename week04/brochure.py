@@ -22,7 +22,7 @@ def get_links(url: str) -> list[str]:
 
 
 import json
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError
 from llm import client
 
 
@@ -41,7 +41,11 @@ def choose_links(url: str, links: list[str]) -> list[str]:
                    f"(about, products, customers, careers). No privacy, login or social links.\n"
                    + "\n".join(links)}])
     log_step("2. choose_links (qwen2.5:7b)", start, r.usage)
-    return LinkChoice.model_validate_json(r.choices[0].message.content).links
+    try:
+        return LinkChoice.model_validate_json(r.choices[0].message.content).links
+    except ValidationError:
+        print("   [choose_links] model returned junk, using the first 3 links")
+        return links[:3]
 
 
 def write_brochure(url: str, language: str = "English") -> str:
@@ -71,7 +75,9 @@ def write_brochure(url: str, language: str = "English") -> str:
 
 # in brochure.py — a streaming version of the final step
 def stream_brochure(url: str, model_choice: str, language: str = "English"):
+    start = time.perf_counter()
     provider, model = model_choice.split(":", 1)
+    limit = 4000 if provider == "ollama" else 20000
     chosen = choose_links(url, get_links(url))
     pages = [fetch_text(url)[:3000]]
     for l in chosen:
@@ -82,12 +88,13 @@ def stream_brochure(url: str, model_choice: str, language: str = "English"):
     resp = client(provider).chat.completions.create(
         model=model, stream=True,
         messages=[{"role": "system", "content": f"Write a short company brochure in Markdown, in {language}."},
-                  {"role": "user", "content": "\n\n".join(pages)[:20000]}])
+                  {"role": "user", "content": "\n\n".join(pages)[:limit]}])
     text = ""
     for chunk in resp:
         if chunk.choices and chunk.choices[0].delta.content:
             text += chunk.choices[0].delta.content
-            yield text
+            yield text, ""
+    yield text, f"Done in {time.perf_counter() - start:.1f}s"
 
 if __name__ == "__main__":
     print(write_brochure("https://huggingface.co"))
