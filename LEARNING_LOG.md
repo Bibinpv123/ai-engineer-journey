@@ -112,3 +112,21 @@ T=2.0: {'cat': 0.41, 'dog': 0.25, 'car': 0.19, 'sky': 0.16}
 - Measured: temperature 0, one run each.
 - Learned: a JSON schema fixes the shape of the answer; without it, qwen invented its own fields. A type is a rule and a description is only a request, so the five intents belong in `Literal`. Validate and retry fixes broken JSON, but valid is not correct: qwen still missed people and picked a wrong intent for some emails.
 - Question: (one open question)
+
+## Week 4 — Debate: model styles
+
+| speaker   | model                 | length (words) | humour | structure                 | stayed in persona |
+|-----------|-----------------------|----------------|--------|---------------------------|-------------------|
+| A remote  | groq gpt-oss-120b     | 47, 411, 586   | yes, turn 1 only ("pajamas optional") | turn 1 prose, then Markdown tables and checklists | no: from turn 2 it wrote hybrid-work playbooks for the moderator |
+| B office  | gemini-3.5-flash-lite | 36, 49, 42     | none, calm | short, plain sentences | yes, all 3 turns, but repeated "trust" and "shared space" |
+| moderator | qwen2.5:7b (local)    | 34, 43, 39     | none   | two sentences, not one    | not neutral: praised one side each time and steered towards hybrid |
+
+| judge (same saved debate)        | winner  | totals A / B |
+|----------------------------------|---------|--------------|
+| gemini-3.5-flash-lite (same as B) | A       | 13 / 8       |
+| qwen2.5:7b (neither side), 3 runs | A, A, A | 12-13 / 10   |
+| gpt-oss-120b (same as A)          | (to run) |             |
+
+- Measured: one debate, 6 turns plus 3 moderator notes; max 60 words was in both personas.
+- Learned: the moderator's open "how can companies..." questions pulled A out of its persona into helpful-assistant mode, and it broke the 60-word rule by about 10 times. Both judges still chose A, because the rubric (logic, evidence, tone) rewards detail and never asks whether a debater followed its rules or kept its side. A judge only measures what the rubric names.
+- Question: (one open question)
