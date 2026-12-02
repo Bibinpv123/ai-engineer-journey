@@ -10,7 +10,8 @@ with gr.Blocks(title="Brochure Studio") as demo:
     language = gr.Dropdown(["English", "Malayalam", "Hindi", "Spanish"], value="English", label="Language")
     go = gr.Button("Generate", variant="primary")
     out = gr.Markdown()
-    go.click(stream_brochure, inputs=[url, model, language], outputs=out)
+    stats = gr.Markdown()
+    go.click(stream_brochure, inputs=[url, model, language], outputs=[out, stats])
 
 demo.launch()
 
