@@ -1,0 +1,11 @@
+# requirements.txt for the Space
+# CPU-only PyTorch for Kokoro: about 200 MB instead of several GB of GPU libraries a free CPU Space can't use
+--extra-index-url https://download.pytorch.org/whl/cpu
+openai
+python-dotenv
+pydantic
+gradio==6.33.0
+faster-whisper
+av<17                 # av 19 breaks faster-whisper 1.2.1 ("metadata_errors"), as on Day 32
+kokoro
+soundfile
