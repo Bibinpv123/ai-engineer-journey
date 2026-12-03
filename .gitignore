@@ -5,3 +5,7 @@ __pycache__/
 .env
 digest.md
 dev.db
+# week05: files the app generates while running
+week05/flight.db
+week05/app.log
+week05/reply.wav

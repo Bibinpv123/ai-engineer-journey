@@ -130,3 +130,19 @@ T=2.0: {'cat': 0.41, 'dog': 0.25, 'car': 0.19, 'sky': 0.16}
 - Measured: one debate, 6 turns plus 3 moderator notes; max 60 words was in both personas.
 - Learned: the moderator's open "how can companies..." questions pulled A out of its persona into helpful-assistant mode, and it broke the 60-word rule by about 10 times. Both judges still chose A, because the rubric (logic, evidence, tone) rewards detail and never asks whether a debater followed its rules or kept its side. A judge only measures what the rubric names.
 - Question: (one open question)
+
+## Week 5 — Tool calling round trip
+
+"Compare ticket prices to Tokyo and Dubai." with `get_ticket_price` as a tool:
+
+| # | role      | content                                                  | sent by    |
+|---|-----------|----------------------------------------------------------|------------|
+| 1 | user      | Compare ticket prices to Tokyo and Dubai.                | me         |
+| 2 | assistant | no text; `tool_calls`: get_ticket_price(Tokyo), get_ticket_price(Dubai) | model, round 1 |
+| 3 | tool      | Rs 61000 (`tool_call_id` = the Tokyo call's id)          | my code    |
+| 4 | tool      | Rs 18000 (`tool_call_id` = the Dubai call's id)          | my code    |
+| 5 | assistant | "Tokyo is Rs 61000, and Dubai is Rs 18000."              | model, round 2 |
+
+- Measured: qwen2.5:7b, 2 model calls. Round 1 sent message 1; round 2 sent messages 1-4.
+- Learned: the sequence is user → assistant (tool_calls) → tool → tool → assistant. The model never runs the function: it asks, my code runs it and adds one `tool` message per call, matched by `tool_call_id`. The final answer is the only message with text from the model, and it uses only the prices my code sent.
+- Question: (one open question)
