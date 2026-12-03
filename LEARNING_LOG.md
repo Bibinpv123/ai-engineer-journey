@@ -146,3 +146,28 @@ T=2.0: {'cat': 0.41, 'dog': 0.25, 'car': 0.19, 'sky': 0.16}
 - Measured: qwen2.5:7b, 2 model calls. Round 1 sent message 1; round 2 sent messages 1-4.
 - Learned: the sequence is user → assistant (tool_calls) → tool → tool → assistant. The model never runs the function: it asks, my code runs it and adds one `tool` message per call, matched by `tool_call_id`. The final answer is the only message with text from the model, and it uses only the prices my code sent.
 - Question: (one open question)
+
+## Week 6 — Chat templates
+
+Same conversation (system "You are helpful." + user "What is RAG?") through 4 chat templates:
+
+| model       | tokens | start of turn                         | end of turn       | assistant turn starts with                 |
+|-------------|--------|---------------------------------------|-------------------|--------------------------------------------|
+| Llama 3.2   | 45     | `<|start_header_id|>system<|end_header_id|>` | `<|eot_id|>`  | `<|start_header_id|>assistant<|end_header_id|>` |
+| Qwen 2.5    | 22     | `<|im_start|>system`                  | `<|im_end|>`      | `<|im_start|>assistant`                    |
+| Granite 3.3 | 22     | `<|start_of_role|>system<|end_of_role|>` | `<|end_of_text|>` | `<|start_of_role|>assistant<|end_of_role|>` |
+| Gemma 2     | 14     | `<start_of_turn>user`                 | `<end_of_turn>`   | `<start_of_turn>model`                     |
+
+Qwen, labelled: `<|im_start|>system` (start of system) · `You are helpful.<|im_end|>` (end of turn) · `<|im_start|>user` … `<|im_end|>` · `<|im_start|>assistant` (start of assistant, added by `add_generation_prompt=True`).
+
+- Measured: token counts include a doubled start token for Llama and Gemma (`t(s)` adds `<|begin_of_text|>` / `<bos>` again), so the real counts are 44 and 13.
+- Learned: a model reads one string, not a list of messages; the template decides the markers, and a wrong template confuses the model. Gemma 2 has no system role: the course code fell back to `msgs[1:]`, which dropped "You are helpful." with no error. To keep it, fold it into the user turn myself. Llama's template adds "Cutting Knowledge Date" and "Today Date" lines, so it costs about twice the tokens.
+- Question: (one open question)
+
+## Week 6 — Takeaways
+
+1. Open models are free to download, but not free of rules. Gated repos (Llama, Gemma) lock every file, even the tokenizer, until access is approved, and the licence on the model card says what I may do with the model.
+2. GPU memory ≈ parameters × bits ÷ 8 × 1.2. A 7B model in 16-bit doesn't fit a 15 GB T4, but in 4-bit (about 5.5 GB) it does. Ollama's 4.8 GB `qwen2.5:7b` was already 4-bit. Quantization buys fit, not speed.
+3. Small task models are fast and free: zero-shot routing took 0.08 s. The first run includes warm-up (translation 4.39 s, then 0.41 s), so time the second run. transformers 5 removed three pipelines, so pin `transformers<5` for old code.
+4. A model reads one string, not a list of messages. The chat template adds the markers it learned in training, a wrong template confuses it, and the whole history plus markers is sent again every turn.
+5. Choose a model by needs, not by leaderboard. A must-have (data stays in India) is a filter, not a weight: in my bank matrix Gemini still won (3.8) despite failing it. Hosted models can be retired: Groq dropped Llama-3.3-70B (404), while a self-hosted model stays.
