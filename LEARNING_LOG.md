@@ -171,3 +171,51 @@ Qwen, labelled: `<|im_start|>system` (start of system) · `You are helpful.<|im_
 3. Small task models are fast and free: zero-shot routing took 0.08 s. The first run includes warm-up (translation 4.39 s, then 0.41 s), so time the second run. transformers 5 removed three pipelines, so pin `transformers<5` for old code.
 4. A model reads one string, not a list of messages. The chat template adds the markers it learned in training, a wrong template confuses it, and the whole history plus markers is sent again every turn.
 5. Choose a model by needs, not by leaderboard. A must-have (data stays in India) is a filter, not a weight: in my bank matrix Gemini still won (3.8) despite failing it. Hosted models can be retired: Groq dropped Llama-3.3-70B (404), while a self-hosted model stays.
+
+## Week 7 — The RAG pipeline
+
+```
+documents → chunk → embed → store (vector DB)
+                                   ↑
+question → embed ──── similarity search → top-k chunks → prompt + LLM → answer + sources
+```
+
+1. Chunk: cut each document into small pieces (a few hundred tokens), so one piece holds one idea.
+2. Embed: turn each chunk into a vector (a list of numbers) that captures its meaning.
+3. Store: keep the vectors and their text in a vector database, done once ahead of time.
+4. Embed the question: turn the question into a vector with the same embedding model.
+5. Similarity search: find the top-k chunks whose vectors are closest in meaning to the question.
+6. Prompt + LLM: send only those chunks with the question; the model answers from them and names its sources.
+
+## Week 7 — Chunking
+
+45 documents (40 Markdown files, 2 PDF pages, 3 Excel rows) split 3 ways:
+
+| strategy | chunks | what the first 10 looked like |
+|----------|--------|-------------------------------|
+| fixed, 500 characters | 321 | Cuts mid-word: chunks start with "tation timeline", "tional 12-month", "uces ticket handling" |
+| recursive, 800 characters | 249 | Starts at line breaks, but one chunk was only the Enterprise row of the price table, with no column names |
+| by heading (`#`, `##`) | 269 | One whole section per chunk; the heading moves into metadata (`h1`, `h2`) |
+| **heading + recursive (my default)** | **315** | Whole sections, and long sections split again at 800 characters |
+
+- Default: split by heading first, then recursively for long sections. Each chunk keeps one topic, carries its document and section names in the metadata for showing sources, and stays under 800 characters.
+- Broke: the heading splitter deleted the narrow no-break spaces (U+202F) that Groq put between words, so "Anil Kumar" became "AnilKumar" and "7 days" became "7days" in 12 chunks. Fixed: `load_all()` now swaps those spaces for normal ones, so 0 chunks are glued (315 chunks in total).
+- Learned: the size and the place of each cut decide what the search can find. A chunk cut mid-word or cut away from its table header loses its meaning, even if the text is all there.
+- Question: (one open question)
+
+## Week 7 — Vector search: FAISS and Milvus
+
+Same 10 questions, did the search find the right document? (`week07/search_compare.md`)
+
+| search | right document found | notes |
+|--------|----------------------|-------|
+| keyword, first 3 files (day 42) | 1 / 9 | #1 only by luck: the pricing file is first in the folder |
+| vector, Milvus top 4 (day 45) | **9 / 9** | #3 "money back" found the refund policy; #9 found both pricing and API documents |
+
+- Measured: 315 chunks, `nomic-embed-text`, cosine. Top scores 0.638–0.743. For #10 (the Wi-Fi password, not in the documents) the top score was 0.656, higher than #5's 0.638, so a score cut-off can't tell "not in the documents".
+- Noticed: the right document wasn't always first. For #5 it came 3rd, after the Jira and refund documents. The refund policy and `policy.pdf` hold the same text, so for #2 and #3 they filled all 4 places with duplicates.
+- FAISS: a fast index in one file, holding vectors only (the text goes in `chunks.json`). Choose it for a prototype, one program, data that rarely changes, no filters.
+- Milvus: a database that stores the text, source and type next to each vector, and can filter (`type == "pdf"`). Choose it for production: many users, frequent updates, filters such as one customer's documents only.
+- Broke/fixed: `pymilvus` 3.0 no longer includes Milvus Lite, so I installed `pymilvus[milvus_lite]`. A new program found the collection "released", so `search.py` calls `load_collection("kb")` before searching.
+- Learned: search by meaning found the right document 9 times out of 9 where keywords found 1. Search always returns something, though, even when nothing fits, so "found" doesn't mean "relevant".
+- Question: (one open question)
