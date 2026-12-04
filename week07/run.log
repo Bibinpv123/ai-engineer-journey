@@ -1,0 +1,35 @@
+I1204 06:01:04.637235  269946 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1204 06:01:04.671998  269946 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+ 1. keyword ✅  vector ✅   How much does the Starter plan cost per month?
+      keyword found: ['01-pricing-plans.md', '21-careers-and-hiring-process.md', '11-Jira-integration.md']
+      vector found:  ['prices.xlsx', '01-pricing-plans.md', 'policy.pdf', '02-refund-and-cancellation-policy.md']  (top score 0.691)
+ 2. keyword ❌  vector ✅   What refund do I get if I cancel an annual Enterprise plan within 30 days?
+      keyword found: ['24-release-notes-v5.0.md', '01-pricing-plans.md', '21-careers-and-hiring-process.md']
+      vector found:  ['02-refund-and-cancellation-policy.md', 'policy.pdf', 'policy.pdf', '02-refund-and-cancellation-policy.md']  (top score 0.743)
+ 3. keyword ❌  vector ✅   Can I get my money back if I stop using NimbusDesk?
+      keyword found: ['24-release-notes-v5.0.md', '16-analytics-dashboard.md', '35-two-factor-authentication.md']
+      vector found:  ['02-refund-and-cancellation-policy.md', '02-refund-and-cancellation-policy.md', 'policy.pdf', 'policy.pdf']  (top score 0.733)
+ 4. keyword ❌  vector ✅   When is Premium (Tier-2/3) support available?
+      keyword found: ['24-release-notes-v5.0.md', '01-pricing-plans.md', '35-two-factor-authentication.md']
+      vector found:  ['05-support-hours-and-escalation-levels.md', '32-custom-domains.md', '05-support-hours-and-escalation-levels.md', '01-pricing-plans.md']  (top score 0.650)
+ 5. keyword ❌  vector ✅   How quickly must a P1 critical ticket be acknowledged?
+      keyword found: ['24-release-notes-v5.0.md', '01-pricing-plans.md', '16-analytics-dashboard.md']
+      vector found:  ['11-Jira-integration.md', '02-refund-and-cancellation-policy.md', '05-support-hours-and-escalation-levels.md', '33-webhooks.md']  (top score 0.638)
+ 6. keyword ❌  vector ✅   Who leads the Escalation Management Team?
+      keyword found: ['24-release-notes-v5.0.md', '16-analytics-dashboard.md', '21-careers-and-hiring-process.md']
+      vector found:  ['18-onboarding-process-for-new-customers.md', '05-support-hours-and-escalation-levels.md', '05-support-hours-and-escalation-levels.md', '39-customer-case-study.md']  (top score 0.688)
+ 7. keyword ❌  vector ✅   How many API requests per minute does the Professional plan allow?
+      keyword found: ['01-pricing-plans.md', '35-two-factor-authentication.md', '21-careers-and-hiring-process.md']
+      vector found:  ['06-API-rate-limits-per-plan.md', '06-API-rate-limits-per-plan.md', '06-API-rate-limits-per-plan.md', '10-Slack-integration.md']  (top score 0.670)
+ 8. keyword ❌  vector ✅   What discount do students get, and for how long must they sign up?
+      keyword found: ['24-release-notes-v5.0.md', '01-pricing-plans.md', '16-analytics-dashboard.md']
+      vector found:  ['29-student-and-nonprofit-discounts.md', '29-student-and-nonprofit-discounts.md', '29-student-and-nonprofit-discounts.md', '29-student-and-nonprofit-discounts.md']  (top score 0.727)
+ 9. keyword ❌  vector ✅   How much does the Pro plan cost, and how many API calls per minute does it get?
+      keyword found: ['01-pricing-plans.md', '21-careers-and-hiring-process.md', '11-Jira-integration.md']
+      vector found:  ['prices.xlsx', '06-API-rate-limits-per-plan.md', '01-pricing-plans.md', '06-API-rate-limits-per-plan.md']  (top score 0.687)
+10. keyword n/a  vector n/a   What is the Wi-Fi password at the Kochi office?
+      keyword found: ['24-release-notes-v5.0.md', '01-pricing-plans.md', '35-two-factor-authentication.md']
+      vector found:  ['37-employee-handbook.md', '18-onboarding-process-for-new-customers.md', '08-GDPR-and-Indian-DPDP-compliance.md', '20-office-locations.md']  (top score 0.656)
+
+Right documents found: keyword 1/9, vector 9/9 (question 10 has no right document)
+Saved week07/search_compare.md
